@@ -1,0 +1,5 @@
+ACGTACGT
+3G>C
+4_6del
+4_5insTTAA
+1_2ins3_4
