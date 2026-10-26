@@ -1,17 +1,15 @@
 class Stack:
     def __init__(self) -> None:
-        # TODO: implement me
-        pass
+        self.elements = []
 
     def push(self, item: str) -> None:
-        # TODO: implement me
-        pass
+        self.elements.append(item)
 
     def pop(self) -> str:
-        # TODO: implement me
-        return ""
+        if self.is_empty():
+            raise IndexError("You are attempting to pop an element from an empty stack, not cool :(")
+        return self.elements.pop()
 
     def is_empty(self) -> bool:
-        # TODO: implement me
-        return True
+        return len(self.elements) == 0
 
