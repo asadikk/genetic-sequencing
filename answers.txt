@@ -1,0 +1,26 @@
+1) I would say the implementation and reconciliation of load_data() subsequent to the addition of the following functions: substitution(), deletion(),
+and insertion(). I say this because it was difficult having an internal discussion with myself about whether or not to implement helper functions
+as suggested in the instructions, but then again, implementing helper functions would add a layer of complexity which I was not ready for.
+
+2) 
+Runtime complexities:
+substitution() - O(n)
+insertion() - O(n + k) (where k is the number of new bases)
+Range: insertion - O(n + r) (where r is the range)
+deletion() - O(n)
+
+storage complexities:
+substitution() - O(1)
+insertion() - O(k)
+Range: insertion() - O(r)
+deletion() - O(1)
+
+3) Since many operations in this assignment locate bases by their position, I would concede that an array would have been a better option than a 
+linked list since if we look at find_node()'s time complexity, it is O(n) in the worst case whereas for random access on an array the worst case would
+have been of time complexity O(1). This time complexity trade-off alone, in my opinion merits the utility of an array instead of a linked list.
+
+4) I did not use a Python debugger for this assignment, the reason being that I never use a debugger when coding python, I find the error messages
+as being descriptive enough, although, I am tempted to use a Python debugger for the next assignment.
+
+5) I took 2 days to develop the code and implemented this assignment on a learn as-you-go basis by filling the blanks in my knowledge with each
+terminal error. Additionally, I took 1 hour to answer these reflection questions after the fact.

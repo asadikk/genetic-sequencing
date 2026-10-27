@@ -11,10 +11,6 @@ class DnaSequence:
     def __init__(self) -> None:
         self.head: Node | None = None
 
-    # Please for next time, have the parameter 'csv_file' reflect
-    # the nature of what is tasked of us, which is reading a
-    # 'txt_file' instead, as it is time consuming to solve the riddle
-    # of whether to implement the function for csv or txt files, thank you.
     def load_data(self, csv_file: str) -> None:
         with open(csv_file, "r") as file:
             first_line = file.readline().strip()
