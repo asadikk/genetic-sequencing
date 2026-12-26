@@ -1,9 +1,7 @@
-# Homework 2: Genome Modeling
+# Genome Modeling/Sequencing
 
 In this assignment, we will model the [human genome](https://en.wikipedia.org/wiki/Human_genome) using linked lists to represent a DNA sequence.
 
-> [!TIP]
-> If you get stuck on anything like string processing, need help with your Big-O notation, or are having trouble with your list pointers, check back through previous labs first. You can also come to office hours or ask the mailing list for help. The same resource restrictions from labs apply: only course materials, the [Python documentation](https://docs.python.org/3/), and code from previous labs and assignments. AI tools are not allowed.
 
 ### Context 
  
@@ -41,21 +39,11 @@ Implement `load_data()` to load a DNA sequence from a file. Each text file in th
 
 In this first part, load the reference sequence into a singly-linked list, with one `Node` per base nucleotide in the sequence and the `head` node pointing to the first base in the sequence. For example, the file `demo-sequence.txt` contains the sequence `ACGTACGT`, which should become the linked list: `A -> C -> G -> T -> A -> C -> G -> T`.
 
-**Hints:**
-- In this part, you only need to read the first line in each file. 
-- Each letter on this line describes a single base nucleotide, so read the first line letter-by-letter and add a new `Node` to the list for each letter. 
-- When complete, you should be able to print out your `DnaSequence` and see the same string as in the file.
 
 ## Part 2: Implement the variants
 
 In this part, we will implement sequence variants by parsing the subsequent lines in each sequence file. These variants will cause updates to the underlying base sequence, changing your linked list. 
 
-**Hints:**
-
-- This part of the assignment involves a lot of string processing. Review the Python [string documentation](https://docs.python.org/3/library/string.html) if you aren't familiar with it. 
-- Use helper functions to keep your code readable! We can't help out if we can't understand your code.
-- You do not have to handle invalid variant strings. Assume all variants are well-formed.
-- Remember to use your Python debugger! It will be especially helpful for some of the complex `insertion` and `deletion` logic.
 
 ### Implement helper methods
 
@@ -73,10 +61,6 @@ Substitution variants are in the format: `{position}{original base}>{new base}`.
 - If the base at that position doesn't match the expected reference base, or the position is out of bounds, raise an error. 
 - You can identify a substitution variant because it contains `>`. No other variants contain this symbol.
 
-**Hints:**
-
-- Everything before `>` is the position followed by the reference base, with no separator. Everything after `>` is the new base.
-- You can access the last element in a python string with the index `-1`, so `str[-1]` should return the base letter. You may also find the Python `str.isdigit()` method useful.
 
 ### Implement `deletion()`
 
@@ -91,10 +75,6 @@ Deletion variants for a range of bases are in the format `{position start}_{posi
 - In your linked list, deletion will require unlinking one or more consecutive nodes from the list.
 - You can identify a deletion variant because it ends with `del`.
 
-**Hints:**
-
-- Implement deletion of a single position first, since it is the easier case.
-- Strip off the trailing `del` first, then check whether what remains contains `_`. If it doesn't, then the deletion is for a single position, otherwise it is for a range.
 
 ### Implement `insertion()`
 
@@ -109,11 +89,6 @@ Insertion variants can also *copy a range* from the current sequence and are in 
 - You can identify an insertion variant because it contains `ins`. Insertions always start with two positions before `ins`.
 - If you completed the `get_range()` method, you already have an easy way to translate a range of positions into a sequence of bases.
 
-**Hints:**
-
-- Handle the case of inserting a specific sequence first. Once you know this works, you can identify the sequence to copy using your `get_range()` method and adapt your code to handle the second insertion case.
-- Split on `ins` first. The left side will always have two positions separated by `_`. The right side will be either a string of base letters or another two positions separated by `_`. You will need a way to tell those two cases apart. 
-
 
 ### Apply variants in `load_data()`
 
@@ -124,8 +99,6 @@ Each sequence file contains a list of variants on every line after the first (re
 - Test your code by loading each genome file in the homework repository. 
 - Make sure your solution works for each. You can also try creating your own genome file if you're not sure you are handling a particular case correctly.
 
-
-**Hint:** To keep your code clean, I recommend extracting your variant processing logic into separate methods. Remember, we can't help if we can't understand your code!
 
 
 ### Example output
@@ -184,14 +157,6 @@ Reverse complement: ATTAACGGCGT
 
 Write your answers in a file named `answers.txt`. Add it to your repository and commit it with the rest of your code.
 
-
-## Submission instructions
-
-- Ensure you have added your answers to `answers.txt`.
-- Run `git add .` to add all changed files to the next commit.
-- Run `git commit` to commit your work to the local repository.
-- Run `git push` to upload your repository to Github. Please verify that all your work has actually been pushed and is accessible on github or you may not get credit for your work!
-- Nothing needs to be submitted to canvas.  Your work will be reviewed and manually graded.
 
 ## Acknowledgements
 
